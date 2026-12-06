@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 
 const W = 960;
 const H = 540;
@@ -653,14 +653,14 @@ export function FightGame() {
               >
                 {hud.phase === "clear" ? "PLAY AGAIN" : "FIGHT"}
               </button>
-              <p className="text-xs text-amber-100/70">Best ladder: {hud.best} · A/D move · J punch · K kick · S block · Space super</p>
+              <p className="text-xs text-amber-100/70">Best ladder: {hud.best} Â· A/D move Â· J punch Â· K kick Â· S block Â· Space super</p>
             </div>
           )}
         </div>
 
         <div className="grid grid-cols-6 gap-2 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 sm:hidden">
-          <Touch label="◀" onDown={() => hold("left", true)} onUp={() => hold("left", false)} />
-          <Touch label="▶" onDown={() => hold("right", true)} onUp={() => hold("right", false)} />
+          <Touch label="â—€" onDown={() => hold("left", true)} onUp={() => hold("left", false)} />
+          <Touch label="â–¶" onDown={() => hold("right", true)} onUp={() => hold("right", false)} />
           <Touch label="BLK" onDown={() => hold("down", true)} onUp={() => hold("down", false)} />
           <Touch label="P" onDown={() => tap("punch")} onUp={() => undefined} />
           <Touch label="K" onDown={() => tap("kick")} onUp={() => undefined} />
@@ -744,3 +744,4 @@ function Touch({ label, onDown, onUp }: { label: string; onDown: () => void; onU
     </button>
   );
 }
+
