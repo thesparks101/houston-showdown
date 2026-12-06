@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html,
+  body,
+  #root {
+    margin: 0;
+    height: 100%;
+    background: #070414;
+    color: #fff8e8;
+  }
+  body {
+    overflow: hidden;
+    touch-action: none;
+    font-family: "Trebuchet MS", "Arial Narrow", Impact, sans-serif;
+  }
+}

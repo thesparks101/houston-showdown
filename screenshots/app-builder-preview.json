@@ -1,0 +1,36 @@
+{
+  "url": "http://127.0.0.1:8080/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Houston Showdown",
+      "hasCanvas": true,
+      "bodyTextLen": 241,
+      "bodyTextHash": "b2459eefa2fa4ed336bcbb1ee37b895a6d2ff0261e1f0e95eb7edddfcb9f8370",
+      "bodyTextPrefix": "TEX TIME 99 LADDER NOVA HOUSTON SHOWDOWN You are Tex, the Texans",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Houston Showdown",
+      "hasCanvas": true,
+      "bodyTextLen": 211,
+      "bodyTextHash": "c913a699196692fe1129446b90c9cd2f448620408d1cb0512c7d2b383c90d94b",
+      "bodyTextPrefix": "TEX TIME 99 LADDER NOVA HOUSTON SHOWDOWN You are Tex, the Texans",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-preview-mobile.png"
+    }
+  },
+  "brandWarnings": [],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-preview.json"
+}
