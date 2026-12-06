@@ -1,4 +1,4 @@
-import { i as __toESM } from "../_runtime.mjs";
+﻿import { i as __toESM } from "../_runtime.mjs";
 import { K as require_react, b as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/routes-AFwkhqzE.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
@@ -9,19 +9,19 @@ var GROUND = 492;
 var GRAVITY = 2200;
 var ROSTER = [
 	{
-		key: "nova",
-		name: "NOVA",
+		key: "BECKY",
+		name: "BECKY",
 		idle: "/game/nova-idle.png",
 		punch: "/game/nova-punch.png"
 	},
 	{
-		key: "long",
+		key: "DANIEL",
 		name: "LONGHORN",
 		idle: "/game/long-idle.png",
 		punch: "/game/long-punch.png"
 	},
 	{
-		key: "cap",
+		key: "JACOB",
 		name: "CAPTAIN",
 		idle: "/game/cap-idle.png",
 		punch: "/game/cap-punch.png"
@@ -52,7 +52,7 @@ function FightGame() {
 		pHp: 100,
 		eHp: 100,
 		pPow: 0,
-		eName: "NOVA",
+		eName: "BECKY",
 		round: 1,
 		timer: 60,
 		pWins: 0,
@@ -129,7 +129,7 @@ function FightGame() {
 			const foe = foes[sim.rank % foes.length];
 			const pw = keepWins && sim.p ? sim.p.wins : 0;
 			const ew = keepWins && sim.e ? sim.e.wins : 0;
-			sim.p = makeF("TEX", 250, 1, tex, false);
+			sim.p = makeF("NICK", 250, 1, tex, false);
 			sim.e = makeF(foe.name, 710, -1, foe.imgs, true);
 			sim.p.wins = pw;
 			sim.e.wins = ew;
@@ -357,7 +357,7 @@ function FightGame() {
 			const pw = p.wins;
 			const ew = e.wins;
 			const foe = foes[sim.rank];
-			sim.p = makeF("TEX", 250, 1, tex, false);
+			sim.p = makeF("NICK", 250, 1, tex, false);
 			sim.e = makeF(foe.name, 710, -1, foe.imgs, true);
 			sim.p.wins = pw;
 			sim.e.wins = ew;
@@ -527,7 +527,7 @@ function FightGame() {
 				pHp: sim.p?.hp ?? 100,
 				eHp: sim.e?.hp ?? 100,
 				pPow: Math.max(0, sim.p?.power ?? 0),
-				eName: sim.e?.name ?? "NOVA",
+				eName: sim.e?.name ?? "BECKY",
 				round: sim.round,
 				timer: Math.ceil(sim.timer),
 				pWins: sim.p?.wins ?? 0,
@@ -609,7 +609,7 @@ function FightGame() {
 					className: "flex items-end justify-between gap-3 px-3 pt-2 sm:px-4",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Meter, {
-							label: "TEX",
+							label: "NICK",
 							hp: hud.pHp,
 							wins: hud.pWins,
 							align: "left",
@@ -657,7 +657,7 @@ function FightGame() {
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 								className: "max-w-md text-sm text-amber-50/90",
-								children: "You are Tex, the Texans-shirt fighter. Clear three rivals. First to two rounds."
+								children: "You are Nick, the Texans-shirt fighter. Clear three rivals. First to two rounds."
 							}),
 							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 								type: "button",
@@ -670,7 +670,7 @@ function FightGame() {
 								children: [
 									"Best ladder: ",
 									hud.best,
-									" · A/D move · J punch · K kick · S block · Space super"
+									" Â· A/D move Â· J punch Â· K kick Â· S block Â· Space super"
 								]
 							})
 						]
@@ -680,12 +680,12 @@ function FightGame() {
 					className: "grid grid-cols-6 gap-2 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-2 sm:hidden",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Touch, {
-							label: "◀",
+							label: "â—€",
 							onDown: () => hold("left", true),
 							onUp: () => hold("left", false)
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Touch, {
-							label: "▶",
+							label: "â–¶",
 							onDown: () => hold("right", true),
 							onUp: () => hold("right", false)
 						}),
