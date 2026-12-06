@@ -81,7 +81,7 @@ export function FightGame() {
     const g = ctx2;
 
     const stage = loadImg("/game/stage.jpg");
-    const tex: ImgSet = { idle: loadImg("/game/tex-idle.png"), punch: loadImg("/game/tex-punch.png") };
+    const nick: ImgSet = { idle: loadImg("/game/tex-idle.png"), punch: loadImg("/game/tex-punch.png") };
     const foes = ROSTER.map((r) => ({
       ...r,
       imgs: { idle: loadImg(r.idle), punch: loadImg(r.punch) } as ImgSet,
@@ -134,7 +134,7 @@ export function FightGame() {
       const foe = foes[sim.rank % foes.length];
       const pw = keepWins && sim.p ? sim.p.wins : 0;
       const ew = keepWins && sim.e ? sim.e.wins : 0;
-      sim.p = makeF("TEX", 250, 1, tex, false);
+      sim.p = makeF("NICK", 250, 1, nick, false);
       sim.e = makeF(foe.name, 710, -1, foe.imgs, true);
       sim.p.wins = pw;
       sim.e.wins = ew;
@@ -314,7 +314,6 @@ export function FightGame() {
         const hit = box.r > bb.l && box.l < bb.r && box.b > bb.t && box.t < bb.b;
         if (!hit) continue;
         if (b.state === "hurt" || b.state === "ko") continue;
-        // one hit per swing
         if (a.t < (a.state === "kick" ? 0.12 : 0.1)) continue;
         const blocked = b.state === "block" && b.facing === -a.facing;
         let dmg = box.dmg;
@@ -338,7 +337,6 @@ export function FightGame() {
       const ek = e.hp <= 0;
       if (!pk && !ek && !timeout) return;
       if (timeout && p.hp === e.hp) {
-        // sudden: chip both, favor attacker with more power
         if (p.power >= e.power) e.hp = 0;
         else p.hp = 0;
       }
@@ -379,7 +377,7 @@ export function FightGame() {
       const pw = p.wins;
       const ew = e.wins;
       const foe = foes[sim.rank];
-      sim.p = makeF("TEX", 250, 1, tex, false);
+      sim.p = makeF("NICK", 250, 1, nick, false);
       sim.e = makeF(foe.name, 710, -1, foe.imgs, true);
       sim.p.wins = pw;
       sim.e.wins = ew;
@@ -487,13 +485,10 @@ export function FightGame() {
       g.save();
       g.translate(f.x, GROUND - f.y + bob);
       const face = f.facing;
-      // sprites: tex faces right (+), enemies authored facing left
-      const authored = f.ai ? -1 : 1;
-      // Flip only BECKY's idle pose; her attack sprite keeps its normal direction.
-      const flipBeckyIdle = f.name === "BECKY" && f.state === "idle";
+      // sprites: nick faces right (+), Becky authored facing right (+), other enemies authored facing left (-)
+      const authored = f.ai && f.name !== "BECKY" ? -1 : 1;
       const directionScale = face === authored ? 1 : -1;
-      const idleScale = flipBeckyIdle ? -1 : 1;
-      g.scale(directionScale * idleScale * (f.state === "block" ? 0.94 : 1), f.state === "block" ? 0.92 : 1);
+      g.scale(directionScale * (f.state === "block" ? 0.94 : 1), f.state === "block" ? 0.92 : 1);
       if (f.flash > 0) g.filter = "brightness(2.4)";
       if (sprite.complete && sprite.naturalWidth) {
         g.drawImage(sprite, -dw / 2 - lean * face, -dh + 8, dw, dh);
@@ -513,7 +508,6 @@ export function FightGame() {
         g.fillStyle = "#140c30";
         g.fillRect(0, 0, W, H);
       }
-      // floor shadow
       if (sim.p) {
         g.fillStyle = "rgba(0,0,0,0.35)";
         g.beginPath();
@@ -552,7 +546,7 @@ export function FightGame() {
         pHp: sim.p?.hp ?? 100,
         eHp: sim.e?.hp ?? 100,
         pPow: Math.max(0, sim.p?.power ?? 0),
-        eName: sim.e?.name ?? "NOVA",
+        eName: sim.e?.name ?? "BECKY",
         round: sim.round,
         timer: Math.ceil(sim.timer),
         pWins: sim.p?.wins ?? 0,
@@ -626,7 +620,7 @@ export function FightGame() {
     <div className="relative h-[100dvh] w-full overflow-hidden bg-[#070414]">
       <div className="mx-auto flex h-full max-w-[1100px] flex-col">
         <header className="flex items-end justify-between gap-3 px-3 pt-2 sm:px-4">
-          <Meter label="TEX" hp={hud.pHp} wins={hud.pWins} align="left" power={hud.pPow} />
+          <Meter label="NICK" hp={hud.pHp} wins={hud.pWins} align="left" power={hud.pPow} />
           <div className="pb-1 text-center">
             <div className="text-[10px] tracking-[0.25em] text-amber-200/80">TIME</div>
             <div className="font-[Impact] text-4xl leading-none text-red-500 sm:text-5xl">{hud.phase === "title" ? "99" : hud.timer}</div>
@@ -650,7 +644,7 @@ export function FightGame() {
                 {hud.phase === "clear" ? "HOUSTON CHAMP" : "HOUSTON SHOWDOWN"}
               </p>
               <p className="max-w-md text-sm text-amber-50/90">
-                You are Tex, the Texans-shirt fighter. Clear three rivals. First to two rounds.
+                You are Nick, the Texans-shirt fighter. Clear three rivals. First to two rounds.
               </p>
               <button
                 type="button"
